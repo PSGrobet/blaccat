@@ -94,7 +94,7 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
 
     <!-- Comment Form (Hidden by default) -->
     <div id="comment-form-container" style="display: none;">
-        <div class="card">
+        <div class="card card-comment">
             <div class="card-content">
                 <h3>Add Comment</h3>
                 <form id="comment-form">
