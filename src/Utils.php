@@ -61,11 +61,19 @@ class Utils
     }
 
     /**
-     * Sanitize user input for display
+     * Sanitize user input for storage (trim only, no HTML encoding)
      */
     public static function sanitizeInput(string $input): string
     {
-        return htmlspecialchars(trim($input), ENT_QUOTES, 'UTF-8');
+        return trim($input);
+    }
+
+    /**
+     * Escape output for safe HTML display
+     */
+    public static function escapeOutput(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**
