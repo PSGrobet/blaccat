@@ -130,6 +130,6 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
             userColor: <?php echo $hasIdentity ? "'" . htmlspecialchars($userColor) . "'" : 'null'; ?>
         };
     </script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=1.1"></script>
 </body>
 </html>

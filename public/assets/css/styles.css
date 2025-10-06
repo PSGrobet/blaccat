@@ -94,7 +94,7 @@ header nav .nav-button:hover {
 
 .carousel a:hover,
 .carousel a.active {
-    border-color: var(--text-primary);
+    background: #101025;
 }
 
 .carousel h3 {

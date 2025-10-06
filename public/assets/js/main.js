@@ -4,11 +4,13 @@
 // Global state
 let currentThreadId = null;
 let threads = [];
+let selectedCarouselIndex = 0;
 
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
     loadCarousel();
     setupEventListeners();
+    setupKeyboardNavigation();
 });
 
 // ==================== CAROUSEL FUNCTIONALITY ====================
@@ -52,6 +54,7 @@ function renderCarousel(threadsList) {
         a.href = '#';
         a.style.borderColor = thread.user_color;
         a.dataset.threadId = thread.id;
+        a.dataset.index = index;
         a.innerHTML = `
         <h3>${escapeHtml(thread.title)}</h3>
         <p>${escapeHtml(thread.content)}</p>
@@ -65,12 +68,19 @@ function renderCarousel(threadsList) {
         a.addEventListener('click', function(e) {
             e.preventDefault();
             loadThread(thread.id);
+            selectedCarouselIndex = index;
             setActiveCarouselItem(a);
         });
 
         li.appendChild(a);
         carousel.appendChild(li);
     });
+
+    // Set first item as active
+    if (threadsList.length > 0) {
+        const firstItem = carousel.querySelector('a');
+        setActiveCarouselItem(firstItem);
+    }
 }
 
 /**
@@ -311,6 +321,95 @@ async function handleCommentSubmit(e) {
     }
 }
 
+// ==================== KEYBOARD NAVIGATION ====================
+
+/**
+ * Setup keyboard navigation
+ */
+function setupKeyboardNavigation() {
+    document.addEventListener('keydown', handleKeyPress);
+}
+
+/**
+ * Handle keyboard shortcuts
+ */
+function handleKeyPress(e) {
+    // Don't intercept if user is typing in a form
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        return;
+    }
+
+    // Don't intercept if modal is open
+    const modal = document.getElementById('new-thread-form');
+    if (modal && modal.style.display !== 'none') {
+        if (e.key === 'Escape') {
+            hideNewThreadForm();
+        }
+        return;
+    }
+
+    switch(e.key) {
+        case 'ArrowLeft':
+            e.preventDefault();
+            navigateCarousel(-1);
+            break;
+        case 'ArrowRight':
+            e.preventDefault();
+            navigateCarousel(1);
+            break;
+        case 'n':
+        case 'N':
+            e.preventDefault();
+            showNewThreadForm();
+            break;
+        case 'r':
+        case 'R':
+            e.preventDefault();
+            if (currentThreadId && document.getElementById('comment-form-container').style.display === 'none') {
+                showCommentForm();
+            }
+            break;
+        case 'Escape':
+            e.preventDefault();
+            if (document.getElementById('new-thread-form').style.display !== 'none') {
+                hideNewThreadForm();
+            } else if (document.getElementById('comment-form-container').style.display !== 'none') {
+                hideCommentForm();
+            }
+            break;
+
+    }
+}
+
+/**
+ * Navigate carousel with arrow keys
+ */
+function navigateCarousel(direction) {
+    if (threads.length === 0) return;
+
+    selectedCarouselIndex += direction;
+
+    // Wrap around
+    if (selectedCarouselIndex < 0) {
+        selectedCarouselIndex = threads.length - 1;
+    } else if (selectedCarouselIndex >= threads.length) {
+        selectedCarouselIndex = 0;
+    }
+
+    const thread = threads[selectedCarouselIndex];
+    loadThread(thread.id);
+
+    // Update visual selection
+    const carouselItems = document.querySelectorAll('.carousel a');
+    const selectedItem = carouselItems[selectedCarouselIndex];
+    setActiveCarouselItem(selectedItem);
+
+    // Scroll carousel to show selected item
+    if (selectedItem) {
+        selectedItem.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+}
+
 // ==================== UTILITY FUNCTIONS ====================
 
 /**
@@ -336,3 +435,5 @@ function formatDate(datetime) {
         hour12: false
     });
 }
+
+
