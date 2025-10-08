@@ -377,6 +377,16 @@ function handleKeyPress(e) {
                 hideCommentForm();
             }
             break;
+        case 'a':
+        case 'A':
+            e.preventDefault();
+            location.href = 'archived.php';
+            break;
+        case 'i':
+        case 'I':
+            e.preventDefault();
+            location.href = 'index.php';
+            break;
 
     }
 }

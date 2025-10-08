@@ -1,8 +1,20 @@
 <?php
 require_once '../src/Database.php';
 require_once '../src/Session.php';
+require_once '../src/Utils.php';
 
+// Start session and generate CSRF token
 Session::start();
+$csrfToken = Session::setCSRFToken();
+
+// Generate captcha for forms
+$captcha = Utils::generateCaptcha();
+$_SESSION['captcha_answer'] = $captcha['answer'];
+
+// Check if user has identity (only if they've posted before)
+$hasIdentity = isset($_SESSION['user']);
+$username = $hasIdentity ? $_SESSION['user']['username'] : null;
+$userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,10 +23,14 @@ Session::start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlacCat - Archived</title>
     <link rel="stylesheet" href="/blaccat/public/assets/css/styles.css">
+    <link rel="icon" href="assets/img/icon.png">
 </head>
 <body>
     <header>
-        <h1>[BlacCat]</h1>
+        <div style="display: flex; gap: 20px;">
+            <img src="assets/img/icon.png" style="height: 32px; height: 32px;">
+            <h1>[blacCat]</h1>
+        </div>
         <nav>
             <div style="display: flex; gap: 20px;">
                 <a href="index.php">Active</a>
@@ -22,6 +38,15 @@ Session::start();
                 <a href="about.php">About</a>
             </div>
         </nav>
+        <div class="user-info">
+            <?php if ($hasIdentity): ?>
+                You are: <span style="color: <?php echo htmlspecialchars($userColor); ?>">
+                    <?php echo htmlspecialchars($username); ?>
+                </span>
+            <?php else: ?>
+                Browsing anonymously
+            <?php endif; ?>
+        </div>
     </header>
 
     <main>
@@ -51,5 +76,27 @@ Session::start();
     </main>
 
     <script src="/blaccat/public/assets/js/archived.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupKeyboardNavigation();
+        });
+        function setupKeyboardNavigation() {
+            document.addEventListener('keydown', handleKeyPress);
+        }
+        function handleKeyPress(e) {
+            switch(e.key) {
+                case 'a':
+                case 'A':
+                    e.preventDefault();
+                    location.href = 'archived.php';
+                    break;
+                case 'i':
+                case 'I':
+                    e.preventDefault();
+                    location.href = 'index.php';
+                    break;
+            }
+        }
+    </script>
 </body>
 </html>

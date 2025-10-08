@@ -23,10 +23,14 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlacCat</title>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" href="assets/img/icon.png">
 </head>
 <body>
     <header>
-        <h1>[BlacCat]</h1>
+        <div style="display: flex; gap: 20px;">
+            <img src="assets/img/icon.png" style="height: 32px; height: 32px;">
+            <h1>[blacCat]</h1>
+        </div>
         <nav>
             <div style="display: flex; gap: 20px;">
                 <a href="index.php">Active</a>
