@@ -1,13 +1,10 @@
 <?php
-
-// error_log('POST data: ' . file_get_contents('php://input'));
-// error_log('Session CSRF: ' . ($_SESSION['csrf_token'] ?? 'NOT SET'));
-
 // Include our classes
 require_once '../../src/Database.php';
 require_once '../../src/Thread.php';
 require_once '../../src/Session.php';
 require_once '../../src/Utils.php';
+require_once '../../src/RateLimiter.php';
 
 // Set JSON response header
 header('Content-Type: application/json');
@@ -20,6 +17,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 try {
+    // Check rate limit: 5 threads per hour
+    if (!RateLimiter::check('create_thread', 5, 3600)) {
+        $blockedTime = RateLimiter::getBlockedTime('create_thread');
+        $minutes = ceil($blockedTime / 60);
+        http_response_code(429);
+        echo json_encode([
+            'error' => 'Rate limit exceeded',
+            'message' => "You can create a new thread in {$minutes} minute(s)"
+        ]);
+        exit;
+    }
+
     // Get POST data
     $input = json_decode(file_get_contents('php://input'), true);
 
@@ -71,6 +80,9 @@ try {
 
     // Create the thread
     $threadId = Thread::create($title, $content, $userData['username'], $userData['color']);
+
+    // Record this attempt for rate limiting
+    RateLimiter::recordAttempt('create_thread');
 
     // Clear the captcha from session (one-time use)
     unset($_SESSION['captcha_answer']);
