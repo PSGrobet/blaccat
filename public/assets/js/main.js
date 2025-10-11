@@ -270,8 +270,9 @@ async function handleThreadSubmit(e) {
             // Reload page to get new captcha and update identity display
             setTimeout(() => location.reload(), 1000);
         } else {
-            errorDiv.textContent = result.error || 'Failed to create thread';
-        }
+        	const errorMsg = result.message || result.error || 'Failed to create thread';
+errorDiv.textContent = errorMsg;
+		}
     } catch (error) {
         console.error('Error creating thread:', error);
         errorDiv.textContent = 'Error creating thread. Please try again.';
@@ -313,7 +314,8 @@ async function handleCommentSubmit(e) {
             // Reload page to get new captcha
             setTimeout(() => location.reload(), 1000);
         } else {
-            errorDiv.textContent = result.error || 'Failed to post comment';
+            const errorMsg = result.message || result.error || 'Failed to post comment';
+errorDiv.textContent = errorMsg;		
         }
     } catch (error) {
         console.error('Error posting comment:', error);
