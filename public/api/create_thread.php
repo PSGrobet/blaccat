@@ -56,12 +56,16 @@ try {
         exit;
     }
 
-    // Verify captcha
+    // Verify captcha (only if not already verified this session)
     Session::start();
-    if (!isset($_SESSION['captcha_answer']) || !Utils::verifyCaptcha($captchaAnswer, $_SESSION['captcha_answer'])) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid captcha answer']);
-        exit;
+    if (!isset($_SESSION['captcha_verified']) || $_SESSION['captcha_verified'] !== true) {
+        if (!isset($_SESSION['captcha_answer']) || !Utils::verifyCaptcha($captchaAnswer, $_SESSION['captcha_answer'])) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid captcha answer']);
+            exit;
+        }
+        // Mark captcha as verified for this session
+        $_SESSION['captcha_verified'] = true;
     }
 
     // Validate title and content
@@ -84,7 +88,7 @@ try {
     // Record this attempt for rate limiting
     RateLimiter::recordAttempt('create_thread');
 
-    // Clear the captcha from session (one-time use)
+    // Clear the captcha answer but keep verified flag
     unset($_SESSION['captcha_answer']);
 
     // Return success response

@@ -7,9 +7,14 @@ require_once '../src/Utils.php';
 Session::start();
 $csrfToken = Session::setCSRFToken();
 
-// Generate captcha for forms
-$captcha = Utils::generateCaptcha();
-$_SESSION['captcha_answer'] = $captcha['answer'];
+// Generate captcha for forms (only if not already verified)
+if (!isset($_SESSION['captcha_verified']) || $_SESSION['captcha_verified'] !== true) {
+    $captcha = Utils::generateCaptcha();
+    $_SESSION['captcha_answer'] = $captcha['answer'];
+} else {
+    // Captcha already verified, use dummy values
+    $captcha = ['question' => 'Already verified', 'answer' => 0];
+}
 
 // Check if user has identity (only if they've posted before)
 $hasIdentity = isset($_SESSION['user']);
@@ -82,9 +87,9 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
                     <textarea id="thread-content" name="content" rows="8" maxlength="5000" required></textarea>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" <?php if (isset($_SESSION['captcha_verified'])) {echo "style='display:none;'";} ?>>
                     <label for="thread-captcha">Captcha: <?php echo $captcha['question']; ?></label>
-                    <input type="number" id="thread-captcha" name="captcha_answer" required>
+                    <input type="number" id="thread-captcha" name="captcha_answer" <?php echo isset($_SESSION['captcha_verified']) ? "value = 0" : "required"; ?> >
                 </div>
 
                 <div class="form-actions">
@@ -110,9 +115,9 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
                         <textarea id="comment-content" name="content" rows="4" maxlength="5000" required></textarea>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" <?php if (isset($_SESSION['captcha_verified'])) {echo "style='display:none;'";} ?> >
                         <label for="comment-captcha">Captcha: <?php echo $captcha['question']; ?></label>
-                        <input type="number" id="comment-captcha" name="captcha_answer" required>
+                        <input type="number" id="comment-captcha" name="captcha_answer" <?php echo isset($_SESSION['captcha_verified']) ? "value = 0" : "required"; ?> >
                     </div>
 
                     <div class="form-actions">
