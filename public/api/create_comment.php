@@ -1,11 +1,11 @@
 <?php
 // Include our classes
-require_once '../../src/Database.php';
-require_once '../../src/Thread.php';
-require_once '../../src/Comment.php';
-require_once '../../src/Session.php';
-require_once '../../src/Utils.php';
-require_once '../../src/RateLimiter.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Database.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Thread.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Comment.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Session.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Utils.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/RateLimiter.php';
 
 // Set JSON response header
 header('Content-Type: application/json');

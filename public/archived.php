@@ -1,7 +1,7 @@
 <?php
-require_once '../src/Database.php';
-require_once '../src/Session.php';
-require_once '../src/Utils.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Database.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Session.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/../src/Utils.php';
 
 // Start session and generate CSRF token
 Session::start();
@@ -22,8 +22,8 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlacCat - Archived</title>
-    <link rel="stylesheet" href="/blaccat/public/assets/css/styles.css">
-    <link rel="icon" href="assets/img/icon.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="icon" href="/assets/img/icon.png">
 </head>
 <body>
     <header>
@@ -75,7 +75,7 @@ $userColor = $hasIdentity ? $_SESSION['user']['color'] : null;
         </div>
     </main>
 
-    <script src="/blaccat/public/assets/js/archived.js"></script>
+    <script src="/assets/js/archived.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             setupKeyboardNavigation();

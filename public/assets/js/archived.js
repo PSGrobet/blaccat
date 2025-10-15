@@ -17,7 +17,7 @@ async function loadArchivedThreads(page) {
     listContainer.innerHTML = '<div class="loading-message">Loading archived threads...</div>';
     
     try {
-        const response = await fetch(`/blaccat/public/api/get_archived.php?page=${page}&per_page=20`);
+        const response = await fetch(`/api/get_archived.php?page=${page}&per_page=20`);
         const data = await response.json();
         
         if (response.ok && data.threads) {
@@ -92,7 +92,7 @@ async function loadArchivedThread(threadId) {
     document.getElementById('thread-view').style.display = 'block';
     
     try {
-        const response = await fetch(`/blaccat/public/api/get_thread.php?id=${threadId}`);
+        const response = await fetch(`/api/get_thread.php?id=${threadId}`);
         const data = await response.json();
         
         if (response.ok && data.thread) {

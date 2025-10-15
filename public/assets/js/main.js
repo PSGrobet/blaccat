@@ -22,7 +22,7 @@ async function loadCarousel() {
     const carousel = document.getElementById('thread-carousel');
 
     try {
-        const response = await fetch('/blaccat/public/api/get_threads.php');
+        const response = await fetch('/api/get_threads.php');
         const data = await response.json();
 
         if (data.threads && data.threads.length > 0) {
@@ -105,7 +105,7 @@ async function loadThread(threadId) {
     currentThreadId = threadId;
 
     try {
-        const response = await fetch(`/blaccat/public/api/get_thread.php?id=${threadId}`);
+        const response = await fetch('/api/get_thread.php?id=${threadId}');
         const data = await response.json();
 
         if (response.ok && data.thread) {
@@ -252,7 +252,7 @@ async function handleThreadSubmit(e) {
     errorDiv.textContent = '';
 
     try {
-        const response = await fetch('/blaccat/public/api/create_thread.php', {
+        const response = await fetch('/api/create_thread.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -297,7 +297,7 @@ async function handleCommentSubmit(e) {
     errorDiv.textContent = '';
 
     try {
-        const response = await fetch('/blaccat/public/api/create_comment.php', {
+        const response = await fetch('/api/create_comment.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

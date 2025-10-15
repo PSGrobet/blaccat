@@ -7,8 +7,8 @@
  * 0 3 * * * php /path/to/blaccat/scripts/archive_threads.php
  */
 
-require_once __DIR__ . '/../src/Database.php';
-require_once __DIR__ . '/../src/Thread.php';
+require_once dirname($_SERVER['DOCUMENT_ROOT']) . '/src/Database.php';
+require_once dirname($_SERVER['DOCUMENT_ROOT']) . '/src/Thread.php';
 
 // Configuration
 $daysInactive = 7; // Archive threads inactive for 7 days
